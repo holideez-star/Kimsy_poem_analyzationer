@@ -138,6 +138,18 @@ function renderPeriodRows(periods) {
     </tr>`).join("");
 }
 
+function renderYearlyPhrases(items) {
+  if (!items?.length) return `<p class="caption">연도별 대표 문구 데이터가 없습니다.</p>`;
+  return items.map((y) => `
+    <div class="yr-item">
+      <div class="yr-year">${y.year}</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「${esc(y.phrase)}」</blockquote>
+        <div class="yr-from">〈${esc(y.poemTitle)}〉${y.poemCount > 1 ? ` · 해당 연도 ${y.poemCount}편 중 대표` : ""}</div>
+      </div>
+    </div>`).join("");
+}
+
 const maxCount = Math.max(...data.wordFrequency.map((w) => w.count));
 const deduped = data.meta.dedupedTitleYear + data.meta.dedupedIdenticalBody;
 
@@ -192,14 +204,21 @@ const html = `<!DOCTYPE html>
     table.data th, table.data td { border: 1px solid #2a2f3d; padding: 8px 10px; text-align: left; }
     table.data th { background: #252a38; }
     .summary { background: #172033; border: 1px solid #1e3a5f; border-radius: 8px; padding: 14px; font-size: 0.85rem; line-height: 1.6; color: #cbd5e1; }
-    @media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } }
+    .year-phrases { margin-top: 4px; }
+    .yr-item { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid #2a2f3d; align-items: start; }
+    .yr-item:last-child { border-bottom: none; }
+    .yr-year { font-size: 1.05rem; font-weight: 700; color: #60a5fa; padding-top: 2px; }
+    .yr-phrase { margin: 0; font-size: 0.92rem; line-height: 1.7; color: #e5e7eb; font-weight: 400; }
+    .yr-from { font-size: 0.76rem; color: #9ca3af; margin-top: 6px; }
+    @media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } .yr-item { grid-template-columns: 48px 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>김수영 시 텍스트 분석</h1>
     <p class="sub">출처: ${esc(data.meta.source)}<br>
-    ${data.meta.poemCount}편 분석 (원본 ${data.meta.rawParsed}편, 중복 제거 ${deduped}편) · ${data.meta.yearRange[0]}–${data.meta.yearRange[1]}년</p>
+    ${data.meta.poemCount}편 분석 (연도 확인 ${data.meta.poemsWithYear ?? data.meta.poemCount}편 · 원본 통합 ${data.meta.rawParsed}편 · 중복·플레이스홀더 제거 ${(data.meta.dedupedTitle ?? 0) + (data.meta.dedupedIdenticalBody ?? 0) + (data.meta.dedupedPlaceholder ?? 0)}편) · ${data.meta.yearRange[0]}–${data.meta.yearRange[1]}년<br>
+    <a href="word-analyzer.html" style="color:#60a5fa">김수영 자연어 분석기(시어 해석) →</a></p>
 
     <div class="stats">
       <div class="stat"><div class="v">${data.meta.poemCount}</div><div class="l">분석 시 수</div></div>
@@ -240,6 +259,12 @@ const html = `<!DOCTYPE html>
     <div class="card">
       <h2>유사 성격 단어 군집 (의미 주제별)</h2>
       <div class="themes">${renderThemes(data.themes)}</div>
+    </div>
+
+    <div class="card">
+      <h2>연도별 대표 문구</h2>
+      <p class="caption" style="margin-top:-6px;margin-bottom:12px">각 연도(1년 주기) 시에서 대표 구·절 1개 추출 · 주제어·시적 완결성·문장 길이 기준</p>
+      <div class="year-phrases">${renderYearlyPhrases(data.yearlyPhrases)}</div>
     </div>
 
     <div class="card">

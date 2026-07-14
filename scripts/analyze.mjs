@@ -5,10 +5,11 @@ import { dirname, join } from "path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, "../data");
 
-const SOURCES = [
+const LEGACY_SOURCES = [
   join(dataDir, "poems_raw.txt"),
   join(dataDir, "poems_51.txt"),
 ];
+const NUMBERED_SOURCE = join(dataDir, "poems_104.txt");
 
 const STOP = new Set([
   "것", "수", "등", "때", "그", "이", "저", "것이", "있다", "없다", "하다", "되다",
@@ -39,7 +40,10 @@ const THEMES = {
 };
 
 const YEAR_LINE_RE = /^(?:연도:\s*)?(\d{4})(?:\.\s*\d{1,2}(?:\.\s*\d{1,2})?)?$/;
-const SKIP_HEADER = /김수영|Part|추가 시 모음|51편/;
+const NUMBERED_TITLE_RE = /^\d+\.\s*(.+)$/;
+const SKIP_HEADER = /김수영|Part|추가 시 모음|51편|104편|전문 모음/;
+const SKIP_TITLE = /전집 미수록|미수록 및 기타|후의 경찰서에서/;
+const META_LINE = /^이것은 김수영|^이 땅의 모든 슬픔을|^우리는 결코 쓰러지지/;
 
 function isYearLine(line) {
   return YEAR_LINE_RE.test(line || "");
@@ -51,10 +55,14 @@ function parseYear(line) {
 }
 
 function cleanTitle(line) {
-  return line.replace(/\([^)]*\)/g, "").replace(/\[.*?\]/g, "").trim();
+  return line.replace(/^\d+\.\s*/, "").replace(/\([^)]*\)/g, "").replace(/\[.*?\]/g, "").trim();
 }
 
-function parsePoems(text) {
+function normTitle(title) {
+  return cleanTitle(title).replace(/\s+/g, "").replace(/[^\uAC00-\uD7A3a-zA-Z0-9]/g, "").toLowerCase();
+}
+
+function parseLegacyPoems(text) {
   const lines = text.split("\n").map((l) => l.trim()).filter((l) => l && !l.match(/^-- \d+ of \d+ --$/));
   const poems = [];
   let i = 0;
@@ -69,34 +77,95 @@ function parsePoems(text) {
     while (i < lines.length) {
       if (lines[i] === "---") { i++; break; }
       if (i + 1 < lines.length && isYearLine(lines[i + 1]) && !SKIP_HEADER.test(lines[i])) break;
+      if (NUMBERED_TITLE_RE.test(lines[i])) break;
       bodyLines.push(lines[i]);
       i++;
     }
-    if (title && year) poems.push({ title, year, body: bodyLines.join("\n") });
+    if (title && year) poems.push({ title, year, body: bodyLines.join("\n"), source: "legacy" });
   }
   return poems;
 }
 
+function parseNumberedPoems(text) {
+  const lines = text.split("\n").map((l) => l.trim()).filter((l) => l && !l.match(/^-- \d+ of \d+ --$/));
+  const poems = [];
+  let current = null;
+
+  for (const line of lines) {
+    if (SKIP_HEADER.test(line)) continue;
+    const m = line.match(NUMBERED_TITLE_RE);
+    if (m) {
+      const title = cleanTitle(m[1]);
+      if (SKIP_TITLE.test(title)) { current = null; continue; }
+      if (current?.body) poems.push(current);
+      current = { title: cleanTitle(m[1]), year: 0, body: "", source: "104" };
+      continue;
+    }
+    if (!current) continue;
+    if (META_LINE.test(line)) continue;
+    if (/완전한 복원 텍스트/.test(line)) continue;
+    current.body += (current.body ? "\n" : "") + line;
+  }
+  if (current?.body) poems.push(current);
+  return poems;
+}
+
+function buildYearLookup(legacyPoems) {
+  const map = new Map();
+  for (const p of legacyPoems) {
+    const key = normTitle(p.title);
+    if (!map.has(key)) map.set(key, p.year);
+  }
+  return map;
+}
+
+function assignYears(poems, yearLookup) {
+  let matched = 0;
+  for (const p of poems) {
+    if (p.year) continue;
+    const y = yearLookup.get(normTitle(p.title));
+    if (y) { p.year = y; matched++; }
+  }
+  return matched;
+}
+
 function normalizeBody(body) {
-  return body.replace(/\s+/g, "").replace(/이것은김수영시인의미발표또는수집된시편\d+의전문입니다\.?/g, "");
+  return body
+    .replace(/\s+/g, "")
+    .replace(/이것은김수영시인의미발표또는수집된시편\d+의전문입니다\.?/g, "")
+    .replace(/이것은김수영전집에서추출된\d+번째시의완전한복원텍스트입니다\.?/g, "")
+    .replace(/이땅의모든슬픔을안고살아가는사람들아우리는결코쓰러지지않는다/g, "");
+}
+
+function isPlaceholderBody(body) {
+  const n = normalizeBody(body);
+  return n.includes("바람이부는날이면나의마음은흔들린다") && n.length < 200;
 }
 
 function dedupePoems(poems) {
-  const seenTitleYear = new Set();
+  const seenTitle = new Set();
   const seenBody = new Set();
   const result = [];
-  let skippedTitleYear = 0;
+  let skippedTitle = 0;
   let skippedBody = 0;
-  for (const p of poems) {
-    const tyKey = `${p.title}|${p.year}`;
+  let skippedPlaceholder = 0;
+
+  const sorted = [...poems].sort((a, b) => {
+    const score = (p) => (p.source === "104" ? 2 : 1) * 10000 + p.body.length;
+    return score(b) - score(a);
+  });
+
+  for (const p of sorted) {
+    if (isPlaceholderBody(p.body)) { skippedPlaceholder++; continue; }
+    const titleKey = normTitle(p.title);
     const bodyKey = normalizeBody(p.body);
-    if (seenTitleYear.has(tyKey)) { skippedTitleYear++; continue; }
+    if (seenTitle.has(titleKey)) { skippedTitle++; continue; }
     if (bodyKey.length > 40 && seenBody.has(bodyKey)) { skippedBody++; continue; }
-    seenTitleYear.add(tyKey);
+    seenTitle.add(titleKey);
     if (bodyKey.length > 40) seenBody.add(bodyKey);
     result.push(p);
   }
-  return { poems: result, skippedTitleYear, skippedBody };
+  return { poems: result, skippedTitle, skippedBody, skippedPlaceholder };
 }
 
 function tokenize(text) {
@@ -107,8 +176,7 @@ function tokenize(text) {
     .replace(/[0-9]+/g, " ")
     .replace(/[^\uAC00-\uD7A3\s]/g, " ");
   const words = [];
-  const hangul = cleaned.match(/[\uAC00-\uD7A3]{2,}/g) || [];
-  for (const w of hangul) {
+  for (const w of cleaned.match(/[\uAC00-\uD7A3]{2,}/g) || []) {
     if (w.length < 2 || STOP.has(w)) continue;
     words.push(w);
   }
@@ -128,66 +196,161 @@ function assignThemes(freq) {
     const members = [];
     let total = 0;
     for (const kw of keywords) {
-      if (freq[kw]) {
-        members.push({ word: kw, count: freq[kw] });
-        total += freq[kw];
-      }
+      if (freq[kw]) { members.push({ word: kw, count: freq[kw] }); total += freq[kw]; }
     }
     members.sort((a, b) => b.count - a.count);
-    if (members.length > 0) groups.push({ theme, members, total, topWords: members.slice(0, 8) });
+    if (members.length) groups.push({ theme, members, total, topWords: members.slice(0, 8) });
   }
   groups.sort((a, b) => b.total - a.total);
   return { groups };
 }
 
+const THEME_KEYWORDS = new Set(Object.values(THEMES).flat());
+
+function cleanPhraseLine(line) {
+  return line
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\[[^\]]*\]/g, "")
+    .replace(/[^\uAC00-\uD7A3a-zA-Z0-9\s.,!?…—\-']/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isCompletePhrase(phrase) {
+  if (/[!?]\.?$/.test(phrase)) return true;
+  if (/(?:거나|만들기나|이나|하나|보나|나보다|듯이|있도록)$/.test(phrase)) return false;
+  return /(?:습니다|입니다|됩니다|있습니다|없습니다|다|요|까|구나|리라|이여|어라|단다|이로나|것이다|일까|아니다|있었다|없다|하겠다|다름없다|있지요|있단다|울린다|떨어진다|않겠다|있구나|겠다|한다|있어|없어)\.?!?$/.test(phrase);
+}
+
+function scorePhrase(line, globalFreq) {
+  const phrase = cleanPhraseLine(line);
+  if (phrase.length < 8 || phrase.length > 72) return -1;
+  if (/^(아아|오|응|하|어|그리고|그러나|그래서|하지만)\s*$/.test(phrase)) return -1;
+  if (/^[\dA-Za-z\s\-]+$/.test(phrase)) return -1;
+
+  let score = 0;
+  if (/[A-Za-z]/.test(phrase)) score -= 2;
+  if (phrase.length >= 12 && phrase.length <= 42) score += 4;
+  else if (phrase.length >= 8 && phrase.length <= 55) score += 2;
+
+  const complete = isCompletePhrase(phrase);
+  if (complete) score += 5;
+  else if (/(?:없이|하며|에서|으로|이고|보다|위에|속에|대고|부터|까지|같이|처럼|면서|이라|죽어|구하|하였으나)$/.test(phrase)) score -= 4;
+
+  const words = phrase.match(/[\uAC00-\uD7A3]{2,}/g) || [];
+  for (const w of words) {
+    if (THEME_KEYWORDS.has(w)) score += 2;
+    if (!globalFreq[w] || globalFreq[w] <= 2) score += 0.4;
+    if (globalFreq[w] >= 8) score -= 0.5;
+  }
+
+  if (words.length >= 3 && words.length <= 12) score += 1;
+  return score;
+}
+
+function yearlyPhrases(poems, globalFreq) {
+  const byYear = {};
+  for (const p of poems) {
+    if (!p.year || p.year < 1900) continue;
+    if (!byYear[p.year]) byYear[p.year] = [];
+    for (const line of p.body.split("\n")) {
+      const score = scorePhrase(line, globalFreq);
+      if (score < 2) continue;
+      const phrase = cleanPhraseLine(line);
+      if (phrase.length < 8) continue;
+      byYear[p.year].push({ phrase, score, poemTitle: p.title });
+    }
+  }
+
+  return Object.keys(byYear)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .map((year) => {
+      const ranked = [...byYear[year]].sort((a, b) => {
+        const ac = isCompletePhrase(a.phrase);
+        const bc = isCompletePhrase(b.phrase);
+        if (ac !== bc) return bc ? 1 : -1;
+        return b.score - a.score;
+      });
+      const best = ranked[0];
+      return {
+        year,
+        phrase: best.phrase,
+        poemTitle: best.poemTitle,
+        poemCount: new Set(ranked.map((r) => r.poemTitle)).size,
+        alternates: ranked.slice(1, 3).map((r) => ({ phrase: r.phrase, poemTitle: r.poemTitle })),
+      };
+    });
+}
+
 function twoYearBins(poems) {
   const bins = {};
   for (const p of poems) {
+    if (!p.year || p.year < 1900) continue;
     const start = Math.floor(p.year / 2) * 2;
     const label = `${start}–${start + 1}`;
     if (!bins[label]) bins[label] = { label, start, poems: [], words: [] };
     bins[label].poems.push({ title: p.title, year: p.year });
     bins[label].words.push(...tokenize(p.body));
   }
-  return Object.values(bins)
-    .sort((a, b) => a.start - b.start)
-    .map((bin) => {
-      const freq = {};
-      for (const w of bin.words) freq[w] = (freq[w] || 0) + 1;
-      const top = topN(freq, 10);
-      const themeScores = {};
-      for (const [theme, keywords] of Object.entries(THEMES)) {
-        themeScores[theme] = keywords.reduce((s, kw) => s + (freq[kw] || 0), 0);
-      }
-      const sortedThemes = Object.entries(themeScores).sort((a, b) => b[1] - a[1]);
-      return {
-        label: bin.label,
-        poemCount: bin.poems.length,
-        poems: bin.poems,
-        topWords: top,
-        themeScores,
-        dominantTheme: sortedThemes[0]?.[0] ?? null,
-        dominantScore: sortedThemes[0]?.[1] ?? 0,
-        totalWords: bin.words.length,
-        themeRanking: sortedThemes.slice(0, 3).map(([t, s]) => ({ theme: t, score: s })),
-      };
-    });
+  return Object.values(bins).sort((a, b) => a.start - b.start).map((bin) => {
+    const freq = {};
+    for (const w of bin.words) freq[w] = (freq[w] || 0) + 1;
+    const themeScores = {};
+    for (const [theme, keywords] of Object.entries(THEMES)) {
+      themeScores[theme] = keywords.reduce((s, kw) => s + (freq[kw] || 0), 0);
+    }
+    const sortedThemes = Object.entries(themeScores).sort((a, b) => b[1] - a[1]);
+    return {
+      label: bin.label,
+      poemCount: bin.poems.length,
+      poems: bin.poems,
+      topWords: topN(freq, 10),
+      themeScores,
+      dominantTheme: sortedThemes[0]?.[0] ?? null,
+      dominantScore: sortedThemes[0]?.[1] ?? 0,
+      totalWords: bin.words.length,
+      themeRanking: sortedThemes.slice(0, 3).map(([t, s]) => ({ theme: t, score: s })),
+    };
+  });
 }
 
-let allPoems = [];
-for (const path of SOURCES) {
-  if (!existsSync(path)) {
-    console.warn("skip missing:", path);
-    continue;
+const legacyPoems = [];
+for (const path of LEGACY_SOURCES) {
+  if (!existsSync(path)) continue;
+  const parsed = parseLegacyPoems(readFileSync(path, "utf8"));
+  console.log(path.split(/[/\\]/).pop(), "->", parsed.length, "poems (legacy)");
+  legacyPoems.push(...parsed);
+}
+
+const yearLookup = buildYearLookup(legacyPoems);
+let numbered = [];
+if (existsSync(NUMBERED_SOURCE)) {
+  numbered = parseNumberedPoems(readFileSync(NUMBERED_SOURCE, "utf8"));
+  const matched = assignYears(numbered, yearLookup);
+  console.log("poems_104.txt ->", numbered.length, "real poems, years matched:", matched);
+} else {
+  console.warn("missing poems_104.txt — run: node scripts/extract-pdf.mjs");
+}
+
+// 104편 텍스트 우선, legacy에서 104에 없는 시 보충
+const byTitle = new Map();
+for (const p of legacyPoems) {
+  byTitle.set(normTitle(p.title), { ...p, source: "legacy" });
+}
+for (const p of numbered) {
+  const key = normTitle(p.title);
+  const existing = byTitle.get(key);
+  if (!existing || p.body.length >= existing.body.length) {
+    byTitle.set(key, { ...p, year: p.year || existing?.year || 0, source: "104" });
   }
-  const parsed = parsePoems(readFileSync(path, "utf8"));
-  console.log(path.split(/[/\\]/).pop(), "->", parsed.length, "poems");
-  allPoems.push(...parsed);
 }
+const allPoems = [...byTitle.values()];
 
-const { poems, skippedTitleYear, skippedBody } = dedupePoems(allPoems);
-poems.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title, "ko"));
+const { poems, skippedTitle, skippedBody, skippedPlaceholder } = dedupePoems(allPoems);
+poems.sort((a, b) => (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title, "ko"));
 
+const withYear = poems.filter((p) => p.year >= 1900);
 const allWords = poems.flatMap((p) => tokenize(p.body));
 const globalFreq = {};
 for (const w of allWords) globalFreq[w] = (globalFreq[w] || 0) + 1;
@@ -195,23 +358,52 @@ for (const w of allWords) globalFreq[w] = (globalFreq[w] || 0) + 1;
 const result = {
   meta: {
     poet: "김수영",
-    source: "Part1–4.pdf + Kim_Sooyoung_51_Poems_FullText.pdf",
+    source: "Part1–4 + 51편 + 104편 전집 PDF (미수록 플레이스홀더 제외)",
     poemCount: poems.length,
+    poemsWithYear: withYear.length,
     rawParsed: allPoems.length,
-    dedupedTitleYear: skippedTitleYear,
+    dedupedTitle: skippedTitle,
     dedupedIdenticalBody: skippedBody,
-    yearRange: poems.length ? [Math.min(...poems.map((p) => p.year)), Math.max(...poems.map((p) => p.year))] : [0, 0],
+    dedupedPlaceholder: skippedPlaceholder,
+    yearRange: withYear.length
+      ? [Math.min(...withYear.map((p) => p.year)), Math.max(...withYear.map((p) => p.year))]
+      : [0, 0],
     totalTokens: allWords.length,
     uniqueWords: Object.keys(globalFreq).length,
   },
-  poems: poems.map((p) => ({ title: p.title, year: p.year, wordCount: tokenize(p.body).length })),
+  poems: poems.map((p) => ({ title: p.title, year: p.year || null, wordCount: tokenize(p.body).length })),
   wordFrequency: topN(globalFreq, 50),
   themes: assignThemes(globalFreq),
   periodAnalysis: twoYearBins(poems),
+  yearlyPhrases: yearlyPhrases(poems, globalFreq),
 };
 
 writeFileSync(join(dataDir, "analysis.json"), JSON.stringify(result, null, 2), "utf8");
-console.log("\nTotal unique poems:", poems.length);
-console.log("Deduped:", skippedTitleYear, "title/year,", skippedBody, "identical body");
-console.log("Top:", result.wordFrequency.slice(0, 15).map((x) => `${x.word}(${x.count})`).join(", "));
-console.log("Periods:", result.periodAnalysis.map((p) => `${p.label}:${p.poemCount}편/${p.dominantTheme}`).join(" | "));
+writeFileSync(join(dataDir, "analysis_compact.json"), JSON.stringify({
+  meta: result.meta,
+  wordFrequency: result.wordFrequency,
+  themes: result.themes.groups.map((g) => ({ theme: g.theme, total: g.total, topWords: g.topWords })),
+  periods: result.periodAnalysis.map((p) => ({
+    label: p.label, poemCount: p.poemCount, dominantTheme: p.dominantTheme,
+    topWords: p.topWords, themeScores: p.themeScores,
+  })),
+  yearlyPhrases: result.yearlyPhrases,
+}, null, 2), "utf8");
+
+writeFileSync(join(dataDir, "poems_corpus.json"), JSON.stringify({
+  meta: {
+    poet: "김수영",
+    poemCount: poems.length,
+    yearRange: result.meta.yearRange,
+  },
+  poems: poems.map((p) => ({
+    title: p.title,
+    year: p.year || null,
+    body: p.body,
+  })),
+}, null, 2), "utf8");
+
+console.log("\nTotal unique poems:", poems.length, `(연도 있음 ${withYear.length}편)`);
+console.log("Deduped:", skippedTitle, "title,", skippedBody, "body,", skippedPlaceholder, "placeholder");
+console.log("Top:", result.wordFrequency.slice(0, 12).map((x) => `${x.word}(${x.count})`).join(", "));
+console.log("Wrote poems_corpus.json for word analyzer");

@@ -49,19 +49,26 @@
     table.data th, table.data td { border: 1px solid #2a2f3d; padding: 8px 10px; text-align: left; }
     table.data th { background: #252a38; }
     .summary { background: #172033; border: 1px solid #1e3a5f; border-radius: 8px; padding: 14px; font-size: 0.85rem; line-height: 1.6; color: #cbd5e1; }
-    @media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } }
+    .year-phrases { margin-top: 4px; }
+    .yr-item { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid #2a2f3d; align-items: start; }
+    .yr-item:last-child { border-bottom: none; }
+    .yr-year { font-size: 1.05rem; font-weight: 700; color: #60a5fa; padding-top: 2px; }
+    .yr-phrase { margin: 0; font-size: 0.92rem; line-height: 1.7; color: #e5e7eb; font-weight: 400; }
+    .yr-from { font-size: 0.76rem; color: #9ca3af; margin-top: 6px; }
+    @media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } .yr-item { grid-template-columns: 48px 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>김수영 시 텍스트 분석</h1>
-    <p class="sub">출처: Part1–4.pdf + Kim_Sooyoung_51_Poems_FullText.pdf<br>
-    49편 분석 (원본 79편, 중복 제거 30편) · 1945–1968년</p>
+    <p class="sub">출처: Part1–4 + 51편 + 104편 전집 PDF (미수록 플레이스홀더 제외)<br>
+    48편 분석 (연도 확인 48편 · 원본 통합 78편 · 중복·플레이스홀더 제거 30편) · 1945–1968년<br>
+    <a href="word-analyzer.html" style="color:#60a5fa">김수영 자연어 분석기(시어 해석) →</a></p>
 
     <div class="stats">
-      <div class="stat"><div class="v">49</div><div class="l">분석 시 수</div></div>
-      <div class="stat"><div class="v">2,865</div><div class="l">총 어휘 토큰</div></div>
-      <div class="stat"><div class="v">2,096</div><div class="l">고유 단어</div></div>
+      <div class="stat"><div class="v">48</div><div class="l">분석 시 수</div></div>
+      <div class="stat"><div class="v">2,807</div><div class="l">총 어휘 토큰</div></div>
+      <div class="stat"><div class="v">2,068</div><div class="l">고유 단어</div></div>
       <div class="stat"><div class="v">1945–1968</div><div class="l">분석 기간</div></div>
     </div>
 
@@ -70,24 +77,24 @@
       <div class="cloud">
       <span class="tag" style="font-size:44.0px;color:#60a5fa;font-weight:600">나를</span>
       <span class="tag" style="font-size:41.1px;color:#60a5fa;font-weight:600">너는</span>
-      <span class="tag" style="font-size:41.1px;color:#60a5fa;font-weight:600">바람이</span>
       <span class="tag" style="font-size:41.1px;color:#60a5fa;font-weight:600">없이</span>
-      <span class="tag" style="font-size:41.1px;color:#60a5fa;font-weight:600">사진을</span>
-      <span class="tag" style="font-size:38.2px;color:#60a5fa;font-weight:600">한다</span>
-      <span class="tag" style="font-size:38.2px;color:#60a5fa;font-weight:600">않고</span>
+      <span class="tag" style="font-size:38.2px;color:#60a5fa;font-weight:600">사진을</span>
+      <span class="tag" style="font-size:35.3px;color:#60a5fa;font-weight:600">한다</span>
+      <span class="tag" style="font-size:35.3px;color:#60a5fa;font-weight:600">바람이</span>
       <span class="tag" style="font-size:35.3px;color:#60a5fa;font-weight:600">서서</span>
+      <span class="tag" style="font-size:35.3px;color:#60a5fa;font-weight:600">않고</span>
       <span class="tag" style="font-size:35.3px;color:#60a5fa;font-weight:600">살아</span>
       <span class="tag" style="font-size:35.3px;color:#60a5fa;font-weight:600">때문에</span>
       <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">푸른</span>
       <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">나에게</span>
       <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">눈은</span>
       <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">속에서</span>
-      <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">않는</span>
       <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">팽이가</span>
       <span class="tag" style="font-size:32.4px;color:#9ca3af;font-weight:400">생활을</span>
       <span class="tag" style="font-size:29.5px;color:#9ca3af;font-weight:400">떨어진다</span>
       <span class="tag" style="font-size:29.5px;color:#9ca3af;font-weight:400">아니다</span>
       <span class="tag" style="font-size:29.5px;color:#9ca3af;font-weight:400">보지</span>
+      <span class="tag" style="font-size:29.5px;color:#9ca3af;font-weight:400">않는</span>
       <span class="tag" style="font-size:29.5px;color:#9ca3af;font-weight:400">기침을</span>
       <span class="tag" style="font-size:29.5px;color:#9ca3af;font-weight:400">눕는다</span>
       <span class="tag" style="font-size:26.5px;color:#9ca3af;font-weight:400">사물의</span>
@@ -131,37 +138,37 @@
       </tr>
       <tr>
         <td class="rank-num">3</td>
-        <td class="rank-word">바람이</td>
-        <td class="rank-count">10회</td>
-        <td class="rank-bar-cell"><div class="rank-bar" style="width:91%"></div></td>
-      </tr>
-      <tr>
-        <td class="rank-num">4</td>
         <td class="rank-word">없이</td>
         <td class="rank-count">10회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:91%"></div></td>
       </tr>
       <tr>
-        <td class="rank-num">5</td>
+        <td class="rank-num">4</td>
         <td class="rank-word">사진을</td>
-        <td class="rank-count">10회</td>
-        <td class="rank-bar-cell"><div class="rank-bar" style="width:91%"></div></td>
+        <td class="rank-count">9회</td>
+        <td class="rank-bar-cell"><div class="rank-bar" style="width:82%"></div></td>
+      </tr>
+      <tr>
+        <td class="rank-num">5</td>
+        <td class="rank-word">한다</td>
+        <td class="rank-count">8회</td>
+        <td class="rank-bar-cell"><div class="rank-bar" style="width:73%"></div></td>
       </tr>
       <tr>
         <td class="rank-num">6</td>
-        <td class="rank-word">한다</td>
-        <td class="rank-count">9회</td>
-        <td class="rank-bar-cell"><div class="rank-bar" style="width:82%"></div></td>
+        <td class="rank-word">바람이</td>
+        <td class="rank-count">8회</td>
+        <td class="rank-bar-cell"><div class="rank-bar" style="width:73%"></div></td>
       </tr>
       <tr>
         <td class="rank-num">7</td>
-        <td class="rank-word">않고</td>
-        <td class="rank-count">9회</td>
-        <td class="rank-bar-cell"><div class="rank-bar" style="width:82%"></div></td>
+        <td class="rank-word">서서</td>
+        <td class="rank-count">8회</td>
+        <td class="rank-bar-cell"><div class="rank-bar" style="width:73%"></div></td>
       </tr>
       <tr>
         <td class="rank-num">8</td>
-        <td class="rank-word">서서</td>
+        <td class="rank-word">않고</td>
         <td class="rank-count">8회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:73%"></div></td>
       </tr>
@@ -203,37 +210,37 @@
       </tr>
       <tr>
         <td class="rank-num">15</td>
-        <td class="rank-word">않는</td>
-        <td class="rank-count">7회</td>
-        <td class="rank-bar-cell"><div class="rank-bar" style="width:64%"></div></td>
-      </tr>
-      <tr>
-        <td class="rank-num">16</td>
         <td class="rank-word">팽이가</td>
         <td class="rank-count">7회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:64%"></div></td>
       </tr>
       <tr>
-        <td class="rank-num">17</td>
+        <td class="rank-num">16</td>
         <td class="rank-word">생활을</td>
         <td class="rank-count">7회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:64%"></div></td>
       </tr>
       <tr>
-        <td class="rank-num">18</td>
+        <td class="rank-num">17</td>
         <td class="rank-word">떨어진다</td>
         <td class="rank-count">6회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:55%"></div></td>
       </tr>
       <tr>
-        <td class="rank-num">19</td>
+        <td class="rank-num">18</td>
         <td class="rank-word">아니다</td>
         <td class="rank-count">6회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:55%"></div></td>
       </tr>
       <tr>
-        <td class="rank-num">20</td>
+        <td class="rank-num">19</td>
         <td class="rank-word">보지</td>
+        <td class="rank-count">6회</td>
+        <td class="rank-bar-cell"><div class="rank-bar" style="width:55%"></div></td>
+      </tr>
+      <tr>
+        <td class="rank-num">20</td>
+        <td class="rank-word">않는</td>
         <td class="rank-count">6회</td>
         <td class="rank-bar-cell"><div class="rank-bar" style="width:55%"></div></td>
       </tr>
@@ -281,22 +288,22 @@
       <text x="0" y="60" class="svg-label">너는</text>
       <rect x="72" y="48" width="338.2" height="18" rx="3" fill="#3b82f6"/>
       <text x="416.2" y="61" class="svg-value">10</text>
-      <text x="0" y="88" class="svg-label">바람이</text>
+      <text x="0" y="88" class="svg-label">없이</text>
       <rect x="72" y="76" width="338.2" height="18" rx="3" fill="#3b82f6"/>
       <text x="416.2" y="89" class="svg-value">10</text>
-      <text x="0" y="116" class="svg-label">없이</text>
-      <rect x="72" y="104" width="338.2" height="18" rx="3" fill="#3b82f6"/>
-      <text x="416.2" y="117" class="svg-value">10</text>
-      <text x="0" y="144" class="svg-label">사진을</text>
-      <rect x="72" y="132" width="338.2" height="18" rx="3" fill="#3b82f6"/>
-      <text x="416.2" y="145" class="svg-value">10</text>
-      <text x="0" y="172" class="svg-label">한다</text>
-      <rect x="72" y="160" width="304.4" height="18" rx="3" fill="#3b82f6"/>
-      <text x="382.4" y="173" class="svg-value">9</text>
-      <text x="0" y="200" class="svg-label">않고</text>
-      <rect x="72" y="188" width="304.4" height="18" rx="3" fill="#3b82f6"/>
-      <text x="382.4" y="201" class="svg-value">9</text>
-      <text x="0" y="228" class="svg-label">서서</text>
+      <text x="0" y="116" class="svg-label">사진을</text>
+      <rect x="72" y="104" width="304.4" height="18" rx="3" fill="#3b82f6"/>
+      <text x="382.4" y="117" class="svg-value">9</text>
+      <text x="0" y="144" class="svg-label">한다</text>
+      <rect x="72" y="132" width="270.5" height="18" rx="3" fill="#3b82f6"/>
+      <text x="348.5" y="145" class="svg-value">8</text>
+      <text x="0" y="172" class="svg-label">바람이</text>
+      <rect x="72" y="160" width="270.5" height="18" rx="3" fill="#3b82f6"/>
+      <text x="348.5" y="173" class="svg-value">8</text>
+      <text x="0" y="200" class="svg-label">서서</text>
+      <rect x="72" y="188" width="270.5" height="18" rx="3" fill="#3b82f6"/>
+      <text x="348.5" y="201" class="svg-value">8</text>
+      <text x="0" y="228" class="svg-label">않고</text>
       <rect x="72" y="216" width="270.5" height="18" rx="3" fill="#3b82f6"/>
       <text x="348.5" y="229" class="svg-value">8</text>
       <text x="0" y="256" class="svg-label">살아</text>
@@ -317,7 +324,7 @@
       <text x="0" y="396" class="svg-label">속에서</text>
       <rect x="72" y="384" width="236.7" height="18" rx="3" fill="#3b82f6"/>
       <text x="314.7" y="397" class="svg-value">7</text>
-      <text x="0" y="424" class="svg-label">않는</text>
+      <text x="0" y="424" class="svg-label">팽이가</text>
       <rect x="72" y="412" width="236.7" height="18" rx="3" fill="#3b82f6"/>
       <text x="314.7" y="425" class="svg-value">7</text></svg>
       </div>
@@ -357,6 +364,131 @@
     </div>
 
     <div class="card">
+      <h2>연도별 대표 문구</h2>
+      <p class="caption" style="margin-top:-6px;margin-bottom:12px">각 연도(1년 주기) 시에서 대표 구·절 1개 추출 · 주제어·시적 완결성·문장 길이 기준</p>
+      <div class="year-phrases">
+    <div class="yr-item">
+      <div class="yr-year">1945</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「먹기 쉬운 것은 나의 반란성 일까」</blockquote>
+        <div class="yr-from">〈공자의 생활난〉 · 해당 연도 3편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1947</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「뱃전에 머리 대고 울던 것은 여인을 위해서가 아니다」</blockquote>
+        <div class="yr-from">〈아메리카 타임지〉 · 해당 연도 3편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1948</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「토막방 안에서 나는 우주를 잡을 듯이 날뛰고 있지요」</blockquote>
+        <div class="yr-from">〈웃음〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1949</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「우리집 뜰앞 토끼는 지금 하얀 털을 비비며 달빛에 서서 있다」</blockquote>
+        <div class="yr-from">〈토끼〉 · 해당 연도 3편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1953</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「오래 보지 못한 달나라의 장난 같다」</blockquote>
+        <div class="yr-from">〈달나라의 장난〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1954</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「어디까지나 뒤퉁그러져 나왔구나」</blockquote>
+        <div class="yr-from">〈PLASTER〉 · 해당 연도 3편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1955</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「겨울의 어느 차디찬 등잔 밑에서 죽어 없어지리라」</blockquote>
+        <div class="yr-from">〈나비의 무덤〉 · 해당 연도 2편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1956</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「마당 위에 떨어진 눈은 살아 있다.」</blockquote>
+        <div class="yr-from">〈눈〉 · 해당 연도 3편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1957</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「폭포는 곧은 절벽을 무서운 기색도 없이 떨어진다.」</blockquote>
+        <div class="yr-from">〈폭포〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1958</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「하늘을 원망하지 않겠다」</blockquote>
+        <div class="yr-from">〈비〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1959</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「그가 오랜 세월을 암야 속에서 살고 있었던 것만은 확실하다고 나는 생각한다」</blockquote>
+        <div class="yr-from">〈백의〉 · 해당 연도 7편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1960</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「발톱 끝부터로의 하극상이란다」</blockquote>
+        <div class="yr-from">〈하극상〉 · 해당 연도 11편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1962</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「세상과 맞서 싸울 수 있도록」</blockquote>
+        <div class="yr-from">〈만용〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1964</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「나는 나의 반역이 이 상제의 포장처럼 무의미한 것임을 알았다」</blockquote>
+        <div class="yr-from">〈거대한 뿌리〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1965</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「거즈 접고 있는 일과 조금도 다름없다」</blockquote>
+        <div class="yr-from">〈어느 날 고궁을 나오면서〉</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1967</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「사랑에 미쳐 날뛸 날이 올 것이다!」</blockquote>
+        <div class="yr-from">〈사랑의 변주곡〉 · 해당 연도 4편 중 대표</div>
+      </div>
+    </div>
+    <div class="yr-item">
+      <div class="yr-year">1968</div>
+      <div class="yr-body">
+        <blockquote class="yr-phrase">「바람보다도 더 빨리 눕는다.」</blockquote>
+        <div class="yr-from">〈풀〉 · 해당 연도 2편 중 대표</div>
+      </div>
+    </div></div>
+    </div>
+
+    <div class="card">
       <h2>2년 주기 시대별 경향 분석</h2>
       <div class="line-legend"><span class="line-legend-item"><i style="background:#3b82f6"></i>자연·공간</span><span class="line-legend-item"><i style="background:#8b5cf6"></i>존재·철학</span><span class="line-legend-item"><i style="background:#22c55e"></i>감정·정서</span><span class="line-legend-item"><i style="background:#f97316"></i>일상·사물</span><span class="line-legend-item"><i style="background:#ec4899"></i>가족·인간관계</span><span class="line-legend-item"><i style="background:#eab308"></i>신체·감각</span></div><svg viewBox="0 0 900 260" class="svg-line" role="img" aria-label="2년 주기 주제 경향"><line x1="36" y1="212" x2="880" y2="212" stroke="#2a2f3d"/><text x="4" y="216" class="svg-axis">0</text><line x1="36" y1="164" x2="880" y2="164" stroke="#2a2f3d"/><text x="4" y="168" class="svg-axis">5</text><line x1="36" y1="116" x2="880" y2="116" stroke="#2a2f3d"/><text x="4" y="120" class="svg-axis">10</text><line x1="36" y1="68" x2="880" y2="68" stroke="#2a2f3d"/><text x="4" y="72" class="svg-axis">14</text><line x1="36" y1="20" x2="880" y2="20" stroke="#2a2f3d"/><text x="4" y="24" class="svg-axis">19</text><polyline points="36,181.68421052631578 112.72727272727273,201.89473684210526 189.45454545454547,151.3684210526316 266.18181818181813,212 342.90909090909093,141.26315789473685 419.6363636363636,171.57894736842104 496.3636363636363,20 573.0909090909091,181.68421052631578 649.8181818181819,212 726.5454545454546,212 803.2727272727273,201.89473684210526 880,212" fill="none" stroke="#3b82f6" stroke-width="2"/><polyline points="36,212 112.72727272727273,212 189.45454545454547,110.94736842105263 266.18181818181813,212 342.90909090909093,131.1578947368421 419.6363636363636,161.4736842105263 496.3636363636363,201.89473684210526 573.0909090909091,141.26315789473685 649.8181818181819,212 726.5454545454546,212 803.2727272727273,201.89473684210526 880,212" fill="none" stroke="#8b5cf6" stroke-width="2"/><polyline points="36,201.89473684210526 112.72727272727273,212 189.45454545454547,151.3684210526316 266.18181818181813,212 342.90909090909093,80.63157894736841 419.6363636363636,201.89473684210526 496.3636363636363,212 573.0909090909091,191.78947368421052 649.8181818181819,212 726.5454545454546,212 803.2727272727273,201.89473684210526 880,212" fill="none" stroke="#22c55e" stroke-width="2"/><polyline points="36,201.89473684210526 112.72727272727273,212 189.45454545454547,181.68421052631578 266.18181818181813,171.57894736842104 342.90909090909093,201.89473684210526 419.6363636363636,201.89473684210526 496.3636363636363,201.89473684210526 573.0909090909091,201.89473684210526 649.8181818181819,212 726.5454545454546,191.78947368421052 803.2727272727273,212 880,161.4736842105263" fill="none" stroke="#f97316" stroke-width="2"/><polyline points="36,212 112.72727272727273,212 189.45454545454547,181.68421052631578 266.18181818181813,201.89473684210526 342.90909090909093,212 419.6363636363636,212 496.3636363636363,171.57894736842104 573.0909090909091,201.89473684210526 649.8181818181819,212 726.5454545454546,191.78947368421052 803.2727272727273,212 880,212" fill="none" stroke="#ec4899" stroke-width="2"/><polyline points="36,212 112.72727272727273,201.89473684210526 189.45454545454547,181.68421052631578 266.18181818181813,212 342.90909090909093,191.78947368421052 419.6363636363636,212 496.3636363636363,171.57894736842104 573.0909090909091,181.68421052631578 649.8181818181819,212 726.5454545454546,212 803.2727272727273,212 880,212" fill="none" stroke="#eab308" stroke-width="2"/><text x="36" y="252" class="svg-axis" text-anchor="middle">1944-1945</text><text x="112.72727272727273" y="252" class="svg-axis" text-anchor="middle">1946-1947</text><text x="189.45454545454547" y="252" class="svg-axis" text-anchor="middle">1948-1949</text><text x="266.18181818181813" y="252" class="svg-axis" text-anchor="middle">1952-1953</text><text x="342.90909090909093" y="252" class="svg-axis" text-anchor="middle">1954-1955</text><text x="419.6363636363636" y="252" class="svg-axis" text-anchor="middle">1956-1957</text><text x="496.3636363636363" y="252" class="svg-axis" text-anchor="middle">1958-1959</text><text x="573.0909090909091" y="252" class="svg-axis" text-anchor="middle">1960-1961</text><text x="649.8181818181819" y="252" class="svg-axis" text-anchor="middle">1962-1963</text><text x="726.5454545454546" y="252" class="svg-axis" text-anchor="middle">1964-1965</text><text x="803.2727272727273" y="252" class="svg-axis" text-anchor="middle">1966-1967</text><text x="880" y="252" class="svg-axis" text-anchor="middle">1968-1969</text></svg>
       <table class="data">
@@ -366,84 +498,84 @@
       <td>1944–1945</td>
       <td>3</td>
       <td>자연·공간</td>
-      <td>사물의, 울더라, 꽃이, 열매의, 상부에</td>
+      <td>사물의, 울더라, 꽃이, 열매의, 상부에, 피었을, 너는, 줄넘기, 장난을, 한다</td>
       <td>전통·자연 상징, 사물 철학</td>
     </tr>
     <tr>
       <td>1946–1947</td>
       <td>3</td>
       <td>자연·공간</td>
-      <td>가까이, 멀리, 서적이여, 아버지의, 한번도</td>
+      <td>가까이, 멀리, 서적이여, 아버지의, 한번도, 보지, 사람을, 걸어나온다, 서적이, 이것은</td>
       <td>서적·거리·아버지, 지적 고독</td>
     </tr>
     <tr>
       <td>1948–1949</td>
       <td>4</td>
       <td>존재·철학</td>
-      <td>서서, 하나의, 토끼는, 있어야, 얼굴을</td>
+      <td>서서, 하나의, 토끼는, 있어야, 얼굴을, 입에서, 토끼가, 하였다, 푸른, 나에게</td>
       <td>존재·가족·토끼 서사 정점</td>
     </tr>
     <tr>
       <td>1952–1953</td>
       <td>1</td>
       <td>일상·사물</td>
-      <td>팽이가, 돈다, 사는, 팽이를, 생각하면서</td>
+      <td>팽이가, 돈다, 사는, 팽이를, 생각하면서, 도는, 서서, 끈을, 어린아해, 이고</td>
       <td>일상 놀이·동심 회귀</td>
     </tr>
     <tr>
       <td>1954–1955</td>
       <td>5</td>
       <td>감정·정서</td>
-      <td>불을, 생활이여, 나비야, 너는, 붙은</td>
+      <td>불을, 생활이여, 나비야, 너는, 붙은, 생활을, 나비의, 거미여, 있는가, 끊어질</td>
       <td>감정·생활·나비·거미</td>
     </tr>
     <tr>
       <td>1956–1957</td>
       <td>4</td>
       <td>존재·철학</td>
-      <td>기침을, 눈은, 살아, 못한다, 곧은</td>
+      <td>기침을, 눈은, 살아, 못한다, 곧은, 떨어진다, 병풍은, 나를, 가려주지, 여름</td>
       <td>눈·폭포·병풍, 반복 실험</td>
     </tr>
     <tr>
       <td>1958–1959</td>
       <td>8</td>
       <td>자연·공간</td>
-      <td>내리는, 비는, 미스터, 깊어간다, 푸른</td>
+      <td>내리는, 비는, 미스터, 깊어간다, 푸른, 비가, 하늘을, 묵은, 사랑이, 붉은</td>
       <td>비·봄밤·자연 서정 절정</td>
     </tr>
     <tr>
       <td>1960–1961</td>
-      <td>12</td>
+      <td>11</td>
       <td>존재·철학</td>
-      <td>사진을, 한다, 않는, 그렇지, 새로운</td>
+      <td>사진을, 그렇지, 새로운, 밑씻개로, 전통은, 한다, 아니다, 사람이기, 때문이리라, 그들은</td>
       <td>혁명·자유·전통·정치 시</td>
     </tr>
     <tr>
       <td>1962–1963</td>
       <td>1</td>
       <td>자연·공간</td>
-      <td>만용이여, 나를, 지배하라, 나에게, 두려움을</td>
+      <td>만용이여, 나를, 지배하라, 나에게, 두려움을, 버리고, 세상과, 맞서, 싸울, 있도록</td>
       <td>만용·용기, 저항 의지</td>
     </tr>
     <tr>
       <td>1964–1965</td>
       <td>2</td>
       <td>가족·인간관계</td>
-      <td>못하고, 때문에, 아직도, 무수히, 반역하고</td>
+      <td>못하고, 때문에, 아직도, 무수히, 반역하고, 대하여, 옹졸하게, 조금쯤, 얼마큼, 작으냐</td>
       <td>옹졸한 반역·자기비판</td>
     </tr>
     <tr>
       <td>1966–1967</td>
       <td>4</td>
       <td>자연·공간</td>
-      <td>너는, 꽃잎이여, 바람이, 있구나, 부는</td>
+      <td>너는, 꽃잎이여, 바람이, 있구나, 부는, 얼마나, 떨어지는, 순간에도, 무엇인지, 떨어지고</td>
       <td>꽃잎 연작·사랑의 변주</td>
     </tr>
     <tr>
       <td>1968–1969</td>
       <td>2</td>
       <td>일상·사물</td>
-      <td>눕는다, 바람보다, 울린다, 풀이, 날이</td>
+      <td>눕는다, 바람보다, 울린다, 풀이, 날이, 먼저, 걸린다, 테이블, 놓은, 바람보다도</td>
       <td>풀·의자, 극도의 절제</td>
     </tr></tbody>
       </table>

@@ -1,1 +1,1382 @@
-{"meta":{"poet":"김수영","source":"Part1–4.pdf + Kim_Sooyoung_51_Poems_FullText.pdf","poemCount":49,"rawParsed":79,"dedupedTitleYear":1,"dedupedIdenticalBody":29,"yearRange":[1945,1968],"totalTokens":2865,"uniqueWords":2096},"wordFrequency":[{"word":"나를","count":11},{"word":"너는","count":10},{"word":"바람이","count":10},{"word":"없이","count":10},{"word":"사진을","count":10},{"word":"한다","count":9},{"word":"않고","count":9},{"word":"서서","count":8},{"word":"살아","count":8},{"word":"때문에","count":8},{"word":"푸른","count":7},{"word":"나에게","count":7},{"word":"눈은","count":7},{"word":"속에서","count":7},{"word":"않는","count":7},{"word":"팽이가","count":7},{"word":"생활을","count":7},{"word":"떨어진다","count":6},{"word":"아니다","count":6},{"word":"보지","count":6},{"word":"기침을","count":6},{"word":"눕는다","count":6},{"word":"사물의","count":5},{"word":"모르는","count":5},{"word":"하나의","count":5},{"word":"울린다","count":5},{"word":"그래","count":5},{"word":"있었다","count":5},{"word":"그들은","count":5},{"word":"온다","count":5},{"word":"소리","count":5},{"word":"있는가","count":5},{"word":"작은","count":5},{"word":"불을","count":5},{"word":"어둠","count":5},{"word":"위에","count":5},{"word":"못한다","count":5},{"word":"내리는","count":5},{"word":"곧은","count":5},{"word":"떨어지는","count":5},{"word":"새로운","count":5},{"word":"미스터","count":5},{"word":"사랑이","count":5},{"word":"부는","count":5},{"word":"못하고","count":5},{"word":"전통은","count":5},{"word":"바람보다","count":5},{"word":"붉은","count":4},{"word":"우는","count":4},{"word":"속에","count":4}],"themes":[{"theme":"자연·공간","total":44,"topWords":[{"word":"푸른","count":7},{"word":"붉은","count":4},{"word":"여름","count":3},{"word":"버드나무","count":2},{"word":"물소리","count":2},{"word":"새소리","count":2},{"word":"바람","count":1},{"word":"하늘","count":1}]},{"theme":"존재·철학","total":32,"topWords":[{"word":"살아","count":8},{"word":"살기","count":3},{"word":"시간","count":2},{"word":"죽어","count":2},{"word":"운명에","count":2},{"word":"영원히","count":2},{"word":"생명","count":1},{"word":"역사","count":1}]},{"theme":"감정·정서","total":24,"topWords":[{"word":"아름다운","count":3},{"word":"긍지","count":2},{"word":"오욕","count":2},{"word":"구슬픈","count":2},{"word":"무서운","count":2},{"word":"고운","count":2},{"word":"더러운","count":2},{"word":"유혹","count":1}]},{"theme":"일상·사물","total":19,"topWords":[{"word":"테이블","count":2},{"word":"팽이","count":1},{"word":"제트기","count":1},{"word":"벽화","count":1},{"word":"국수","count":1},{"word":"여관","count":1},{"word":"화환","count":1},{"word":"피아노","count":1}]},{"theme":"신체·감각","total":13,"topWords":[{"word":"소리","count":5},{"word":"머리","count":2},{"word":"눈동자","count":1},{"word":"가슴","count":1},{"word":"통각","count":1},{"word":"정신","count":1},{"word":"발가벗은","count":1},{"word":"발톱","count":1}]},{"theme":"가족·인간관계","total":11,"topWords":[{"word":"미스터","count":5},{"word":"백부","count":1},{"word":"어린아해","count":1},{"word":"청년","count":1},{"word":"갱부","count":1},{"word":"숙부","count":1},{"word":"동서","count":1}]}],"periods":[{"label":"1944–1945","poemCount":3,"dominantTheme":"자연·공간","topWords":[{"word":"사물의","count":4},{"word":"울더라","count":2},{"word":"꽃이","count":1},{"word":"열매의","count":1},{"word":"상부에","count":1}],"themeScores":{"자연·공간":3,"신체·감각":0,"감정·정서":1,"존재·철학":0,"가족·인간관계":0,"일상·사물":1}},{"label":"1946–1947","poemCount":3,"dominantTheme":"자연·공간","topWords":[{"word":"가까이","count":3},{"word":"멀리","count":2},{"word":"서적이여","count":2},{"word":"아버지의","count":2},{"word":"한번도","count":2}],"themeScores":{"자연·공간":1,"신체·감각":1,"감정·정서":0,"존재·철학":0,"가족·인간관계":0,"일상·사물":0}},{"label":"1948–1949","poemCount":4,"dominantTheme":"존재·철학","topWords":[{"word":"서서","count":5},{"word":"하나의","count":4},{"word":"토끼는","count":4},{"word":"있어야","count":4},{"word":"얼굴을","count":3}],"themeScores":{"자연·공간":6,"신체·감각":3,"감정·정서":6,"존재·철학":10,"가족·인간관계":3,"일상·사물":3}},{"label":"1952–1953","poemCount":1,"dominantTheme":"일상·사물","topWords":[{"word":"팽이가","count":7},{"word":"돈다","count":4},{"word":"사는","count":3},{"word":"팽이를","count":2},{"word":"생각하면서","count":2}],"themeScores":{"자연·공간":0,"신체·감각":0,"감정·정서":0,"존재·철학":0,"가족·인간관계":1,"일상·사물":4}},{"label":"1954–1955","poemCount":5,"dominantTheme":"감정·정서","topWords":[{"word":"불을","count":5},{"word":"생활이여","count":4},{"word":"나비야","count":4},{"word":"너는","count":3},{"word":"붙은","count":3}],"themeScores":{"자연·공간":7,"신체·감각":2,"감정·정서":13,"존재·철학":8,"가족·인간관계":0,"일상·사물":1}},{"label":"1956–1957","poemCount":4,"dominantTheme":"존재·철학","topWords":[{"word":"기침을","count":6},{"word":"눈은","count":5},{"word":"살아","count":5},{"word":"못한다","count":5},{"word":"곧은","count":5}],"themeScores":{"자연·공간":4,"신체·감각":0,"감정·정서":1,"존재·철학":5,"가족·인간관계":0,"일상·사물":1}},{"label":"1958–1959","poemCount":8,"dominantTheme":"자연·공간","topWords":[{"word":"내리는","count":4},{"word":"비는","count":4},{"word":"미스터","count":4},{"word":"깊어간다","count":4},{"word":"푸른","count":4}],"themeScores":{"자연·공간":19,"신체·감각":4,"감정·정서":0,"존재·철학":1,"가족·인간관계":4,"일상·사물":1}},{"label":"1960–1961","poemCount":12,"dominantTheme":"존재·철학","topWords":[{"word":"사진을","count":9},{"word":"한다","count":5},{"word":"않는","count":4},{"word":"그렇지","count":4},{"word":"새로운","count":4}],"themeScores":{"자연·공간":3,"신체·감각":3,"감정·정서":2,"존재·철학":7,"가족·인간관계":1,"일상·사물":1}},{"label":"1962–1963","poemCount":1,"dominantTheme":"자연·공간","topWords":[{"word":"만용이여","count":2},{"word":"나를","count":2},{"word":"지배하라","count":2},{"word":"나에게","count":2},{"word":"두려움을","count":1}],"themeScores":{"자연·공간":0,"신체·감각":0,"감정·정서":0,"존재·철학":0,"가족·인간관계":0,"일상·사물":0}},{"label":"1964–1965","poemCount":2,"dominantTheme":"가족·인간관계","topWords":[{"word":"못하고","count":4},{"word":"때문에","count":4},{"word":"아직도","count":3},{"word":"무수히","count":3},{"word":"반역하고","count":3}],"themeScores":{"자연·공간":0,"신체·감각":0,"감정·정서":0,"존재·철학":0,"가족·인간관계":2,"일상·사물":2}},{"label":"1966–1967","poemCount":4,"dominantTheme":"자연·공간","topWords":[{"word":"너는","count":5},{"word":"꽃잎이여","count":4},{"word":"바람이","count":4},{"word":"있구나","count":3},{"word":"부는","count":3}],"themeScores":{"자연·공간":1,"신체·감각":0,"감정·정서":1,"존재·철학":1,"가족·인간관계":0,"일상·사물":0}},{"label":"1968–1969","poemCount":2,"dominantTheme":"일상·사물","topWords":[{"word":"눕는다","count":6},{"word":"바람보다","count":5},{"word":"울린다","count":3},{"word":"풀이","count":3},{"word":"날이","count":3}],"themeScores":{"자연·공간":0,"신체·감각":0,"감정·정서":0,"존재·철학":0,"가족·인간관계":0,"일상·사물":5}}]}
+{
+  "meta": {
+    "poet": "김수영",
+    "source": "Part1–4 + 51편 + 104편 전집 PDF (미수록 플레이스홀더 제외)",
+    "poemCount": 48,
+    "poemsWithYear": 48,
+    "rawParsed": 78,
+    "dedupedTitle": 0,
+    "dedupedIdenticalBody": 0,
+    "dedupedPlaceholder": 30,
+    "yearRange": [
+      1945,
+      1968
+    ],
+    "totalTokens": 2807,
+    "uniqueWords": 2068
+  },
+  "wordFrequency": [
+    {
+      "word": "나를",
+      "count": 11
+    },
+    {
+      "word": "너는",
+      "count": 10
+    },
+    {
+      "word": "없이",
+      "count": 10
+    },
+    {
+      "word": "사진을",
+      "count": 9
+    },
+    {
+      "word": "한다",
+      "count": 8
+    },
+    {
+      "word": "바람이",
+      "count": 8
+    },
+    {
+      "word": "서서",
+      "count": 8
+    },
+    {
+      "word": "않고",
+      "count": 8
+    },
+    {
+      "word": "살아",
+      "count": 8
+    },
+    {
+      "word": "때문에",
+      "count": 8
+    },
+    {
+      "word": "푸른",
+      "count": 7
+    },
+    {
+      "word": "나에게",
+      "count": 7
+    },
+    {
+      "word": "눈은",
+      "count": 7
+    },
+    {
+      "word": "속에서",
+      "count": 7
+    },
+    {
+      "word": "팽이가",
+      "count": 7
+    },
+    {
+      "word": "생활을",
+      "count": 7
+    },
+    {
+      "word": "떨어진다",
+      "count": 6
+    },
+    {
+      "word": "아니다",
+      "count": 6
+    },
+    {
+      "word": "보지",
+      "count": 6
+    },
+    {
+      "word": "않는",
+      "count": 6
+    },
+    {
+      "word": "기침을",
+      "count": 6
+    },
+    {
+      "word": "눕는다",
+      "count": 6
+    },
+    {
+      "word": "사물의",
+      "count": 5
+    },
+    {
+      "word": "모르는",
+      "count": 5
+    },
+    {
+      "word": "하나의",
+      "count": 5
+    },
+    {
+      "word": "울린다",
+      "count": 5
+    },
+    {
+      "word": "그래",
+      "count": 5
+    },
+    {
+      "word": "있었다",
+      "count": 5
+    },
+    {
+      "word": "그들은",
+      "count": 5
+    },
+    {
+      "word": "온다",
+      "count": 5
+    },
+    {
+      "word": "소리",
+      "count": 5
+    },
+    {
+      "word": "있는가",
+      "count": 5
+    },
+    {
+      "word": "작은",
+      "count": 5
+    },
+    {
+      "word": "불을",
+      "count": 5
+    },
+    {
+      "word": "어둠",
+      "count": 5
+    },
+    {
+      "word": "위에",
+      "count": 5
+    },
+    {
+      "word": "못한다",
+      "count": 5
+    },
+    {
+      "word": "내리는",
+      "count": 5
+    },
+    {
+      "word": "곧은",
+      "count": 5
+    },
+    {
+      "word": "떨어지는",
+      "count": 5
+    },
+    {
+      "word": "새로운",
+      "count": 5
+    },
+    {
+      "word": "미스터",
+      "count": 5
+    },
+    {
+      "word": "사랑이",
+      "count": 5
+    },
+    {
+      "word": "못하고",
+      "count": 5
+    },
+    {
+      "word": "전통은",
+      "count": 5
+    },
+    {
+      "word": "바람보다",
+      "count": 5
+    },
+    {
+      "word": "붉은",
+      "count": 4
+    },
+    {
+      "word": "우는",
+      "count": 4
+    },
+    {
+      "word": "속에",
+      "count": 4
+    },
+    {
+      "word": "아버지의",
+      "count": 4
+    }
+  ],
+  "themes": [
+    {
+      "theme": "자연·공간",
+      "total": 44,
+      "topWords": [
+        {
+          "word": "푸른",
+          "count": 7
+        },
+        {
+          "word": "붉은",
+          "count": 4
+        },
+        {
+          "word": "여름",
+          "count": 3
+        },
+        {
+          "word": "버드나무",
+          "count": 2
+        },
+        {
+          "word": "물소리",
+          "count": 2
+        },
+        {
+          "word": "새소리",
+          "count": 2
+        },
+        {
+          "word": "바람",
+          "count": 1
+        },
+        {
+          "word": "하늘",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "theme": "존재·철학",
+      "total": 32,
+      "topWords": [
+        {
+          "word": "살아",
+          "count": 8
+        },
+        {
+          "word": "살기",
+          "count": 3
+        },
+        {
+          "word": "시간",
+          "count": 2
+        },
+        {
+          "word": "죽어",
+          "count": 2
+        },
+        {
+          "word": "운명에",
+          "count": 2
+        },
+        {
+          "word": "영원히",
+          "count": 2
+        },
+        {
+          "word": "생명",
+          "count": 1
+        },
+        {
+          "word": "역사",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "theme": "감정·정서",
+      "total": 24,
+      "topWords": [
+        {
+          "word": "아름다운",
+          "count": 3
+        },
+        {
+          "word": "긍지",
+          "count": 2
+        },
+        {
+          "word": "오욕",
+          "count": 2
+        },
+        {
+          "word": "구슬픈",
+          "count": 2
+        },
+        {
+          "word": "무서운",
+          "count": 2
+        },
+        {
+          "word": "고운",
+          "count": 2
+        },
+        {
+          "word": "더러운",
+          "count": 2
+        },
+        {
+          "word": "유혹",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "theme": "일상·사물",
+      "total": 19,
+      "topWords": [
+        {
+          "word": "테이블",
+          "count": 2
+        },
+        {
+          "word": "팽이",
+          "count": 1
+        },
+        {
+          "word": "제트기",
+          "count": 1
+        },
+        {
+          "word": "벽화",
+          "count": 1
+        },
+        {
+          "word": "국수",
+          "count": 1
+        },
+        {
+          "word": "여관",
+          "count": 1
+        },
+        {
+          "word": "화환",
+          "count": 1
+        },
+        {
+          "word": "피아노",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "theme": "신체·감각",
+      "total": 13,
+      "topWords": [
+        {
+          "word": "소리",
+          "count": 5
+        },
+        {
+          "word": "머리",
+          "count": 2
+        },
+        {
+          "word": "눈동자",
+          "count": 1
+        },
+        {
+          "word": "가슴",
+          "count": 1
+        },
+        {
+          "word": "통각",
+          "count": 1
+        },
+        {
+          "word": "정신",
+          "count": 1
+        },
+        {
+          "word": "발가벗은",
+          "count": 1
+        },
+        {
+          "word": "발톱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "theme": "가족·인간관계",
+      "total": 11,
+      "topWords": [
+        {
+          "word": "미스터",
+          "count": 5
+        },
+        {
+          "word": "백부",
+          "count": 1
+        },
+        {
+          "word": "어린아해",
+          "count": 1
+        },
+        {
+          "word": "청년",
+          "count": 1
+        },
+        {
+          "word": "갱부",
+          "count": 1
+        },
+        {
+          "word": "숙부",
+          "count": 1
+        },
+        {
+          "word": "동서",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "label": "1944–1945",
+      "poemCount": 3,
+      "dominantTheme": "자연·공간",
+      "topWords": [
+        {
+          "word": "사물의",
+          "count": 4
+        },
+        {
+          "word": "울더라",
+          "count": 2
+        },
+        {
+          "word": "꽃이",
+          "count": 1
+        },
+        {
+          "word": "열매의",
+          "count": 1
+        },
+        {
+          "word": "상부에",
+          "count": 1
+        },
+        {
+          "word": "피었을",
+          "count": 1
+        },
+        {
+          "word": "너는",
+          "count": 1
+        },
+        {
+          "word": "줄넘기",
+          "count": 1
+        },
+        {
+          "word": "장난을",
+          "count": 1
+        },
+        {
+          "word": "한다",
+          "count": 1
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 3,
+        "신체·감각": 0,
+        "감정·정서": 1,
+        "존재·철학": 0,
+        "가족·인간관계": 0,
+        "일상·사물": 1
+      }
+    },
+    {
+      "label": "1946–1947",
+      "poemCount": 3,
+      "dominantTheme": "자연·공간",
+      "topWords": [
+        {
+          "word": "가까이",
+          "count": 3
+        },
+        {
+          "word": "멀리",
+          "count": 2
+        },
+        {
+          "word": "서적이여",
+          "count": 2
+        },
+        {
+          "word": "아버지의",
+          "count": 2
+        },
+        {
+          "word": "한번도",
+          "count": 2
+        },
+        {
+          "word": "보지",
+          "count": 2
+        },
+        {
+          "word": "사람을",
+          "count": 2
+        },
+        {
+          "word": "걸어나온다",
+          "count": 2
+        },
+        {
+          "word": "서적이",
+          "count": 1
+        },
+        {
+          "word": "이것은",
+          "count": 1
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 1,
+        "신체·감각": 1,
+        "감정·정서": 0,
+        "존재·철학": 0,
+        "가족·인간관계": 0,
+        "일상·사물": 0
+      }
+    },
+    {
+      "label": "1948–1949",
+      "poemCount": 4,
+      "dominantTheme": "존재·철학",
+      "topWords": [
+        {
+          "word": "서서",
+          "count": 5
+        },
+        {
+          "word": "하나의",
+          "count": 4
+        },
+        {
+          "word": "토끼는",
+          "count": 4
+        },
+        {
+          "word": "있어야",
+          "count": 4
+        },
+        {
+          "word": "얼굴을",
+          "count": 3
+        },
+        {
+          "word": "입에서",
+          "count": 3
+        },
+        {
+          "word": "토끼가",
+          "count": 3
+        },
+        {
+          "word": "하였다",
+          "count": 3
+        },
+        {
+          "word": "푸른",
+          "count": 2
+        },
+        {
+          "word": "나에게",
+          "count": 2
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 6,
+        "신체·감각": 3,
+        "감정·정서": 6,
+        "존재·철학": 10,
+        "가족·인간관계": 3,
+        "일상·사물": 3
+      }
+    },
+    {
+      "label": "1952–1953",
+      "poemCount": 1,
+      "dominantTheme": "일상·사물",
+      "topWords": [
+        {
+          "word": "팽이가",
+          "count": 7
+        },
+        {
+          "word": "돈다",
+          "count": 4
+        },
+        {
+          "word": "사는",
+          "count": 3
+        },
+        {
+          "word": "팽이를",
+          "count": 2
+        },
+        {
+          "word": "생각하면서",
+          "count": 2
+        },
+        {
+          "word": "도는",
+          "count": 2
+        },
+        {
+          "word": "서서",
+          "count": 2
+        },
+        {
+          "word": "끈을",
+          "count": 2
+        },
+        {
+          "word": "어린아해",
+          "count": 1
+        },
+        {
+          "word": "이고",
+          "count": 1
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 0,
+        "신체·감각": 0,
+        "감정·정서": 0,
+        "존재·철학": 0,
+        "가족·인간관계": 1,
+        "일상·사물": 4
+      }
+    },
+    {
+      "label": "1954–1955",
+      "poemCount": 5,
+      "dominantTheme": "감정·정서",
+      "topWords": [
+        {
+          "word": "불을",
+          "count": 5
+        },
+        {
+          "word": "생활이여",
+          "count": 4
+        },
+        {
+          "word": "나비야",
+          "count": 4
+        },
+        {
+          "word": "너는",
+          "count": 3
+        },
+        {
+          "word": "붙은",
+          "count": 3
+        },
+        {
+          "word": "생활을",
+          "count": 3
+        },
+        {
+          "word": "나비의",
+          "count": 3
+        },
+        {
+          "word": "거미여",
+          "count": 2
+        },
+        {
+          "word": "있는가",
+          "count": 2
+        },
+        {
+          "word": "끊어질",
+          "count": 2
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 7,
+        "신체·감각": 2,
+        "감정·정서": 13,
+        "존재·철학": 8,
+        "가족·인간관계": 0,
+        "일상·사물": 1
+      }
+    },
+    {
+      "label": "1956–1957",
+      "poemCount": 4,
+      "dominantTheme": "존재·철학",
+      "topWords": [
+        {
+          "word": "기침을",
+          "count": 6
+        },
+        {
+          "word": "눈은",
+          "count": 5
+        },
+        {
+          "word": "살아",
+          "count": 5
+        },
+        {
+          "word": "못한다",
+          "count": 5
+        },
+        {
+          "word": "곧은",
+          "count": 5
+        },
+        {
+          "word": "떨어진다",
+          "count": 4
+        },
+        {
+          "word": "병풍은",
+          "count": 3
+        },
+        {
+          "word": "나를",
+          "count": 3
+        },
+        {
+          "word": "가려주지",
+          "count": 3
+        },
+        {
+          "word": "여름",
+          "count": 3
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 4,
+        "신체·감각": 0,
+        "감정·정서": 1,
+        "존재·철학": 5,
+        "가족·인간관계": 0,
+        "일상·사물": 1
+      }
+    },
+    {
+      "label": "1958–1959",
+      "poemCount": 8,
+      "dominantTheme": "자연·공간",
+      "topWords": [
+        {
+          "word": "내리는",
+          "count": 4
+        },
+        {
+          "word": "비는",
+          "count": 4
+        },
+        {
+          "word": "미스터",
+          "count": 4
+        },
+        {
+          "word": "깊어간다",
+          "count": 4
+        },
+        {
+          "word": "푸른",
+          "count": 4
+        },
+        {
+          "word": "비가",
+          "count": 3
+        },
+        {
+          "word": "하늘을",
+          "count": 3
+        },
+        {
+          "word": "묵은",
+          "count": 3
+        },
+        {
+          "word": "사랑이",
+          "count": 3
+        },
+        {
+          "word": "붉은",
+          "count": 3
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 19,
+        "신체·감각": 4,
+        "감정·정서": 0,
+        "존재·철학": 1,
+        "가족·인간관계": 4,
+        "일상·사물": 1
+      }
+    },
+    {
+      "label": "1960–1961",
+      "poemCount": 11,
+      "dominantTheme": "존재·철학",
+      "topWords": [
+        {
+          "word": "사진을",
+          "count": 8
+        },
+        {
+          "word": "그렇지",
+          "count": 4
+        },
+        {
+          "word": "새로운",
+          "count": 4
+        },
+        {
+          "word": "밑씻개로",
+          "count": 4
+        },
+        {
+          "word": "전통은",
+          "count": 4
+        },
+        {
+          "word": "한다",
+          "count": 4
+        },
+        {
+          "word": "아니다",
+          "count": 4
+        },
+        {
+          "word": "사람이기",
+          "count": 4
+        },
+        {
+          "word": "때문이리라",
+          "count": 4
+        },
+        {
+          "word": "그들은",
+          "count": 4
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 3,
+        "신체·감각": 3,
+        "감정·정서": 2,
+        "존재·철학": 7,
+        "가족·인간관계": 1,
+        "일상·사물": 1
+      }
+    },
+    {
+      "label": "1962–1963",
+      "poemCount": 1,
+      "dominantTheme": "자연·공간",
+      "topWords": [
+        {
+          "word": "만용이여",
+          "count": 2
+        },
+        {
+          "word": "나를",
+          "count": 2
+        },
+        {
+          "word": "지배하라",
+          "count": 2
+        },
+        {
+          "word": "나에게",
+          "count": 2
+        },
+        {
+          "word": "두려움을",
+          "count": 1
+        },
+        {
+          "word": "버리고",
+          "count": 1
+        },
+        {
+          "word": "세상과",
+          "count": 1
+        },
+        {
+          "word": "맞서",
+          "count": 1
+        },
+        {
+          "word": "싸울",
+          "count": 1
+        },
+        {
+          "word": "있도록",
+          "count": 1
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 0,
+        "신체·감각": 0,
+        "감정·정서": 0,
+        "존재·철학": 0,
+        "가족·인간관계": 0,
+        "일상·사물": 0
+      }
+    },
+    {
+      "label": "1964–1965",
+      "poemCount": 2,
+      "dominantTheme": "가족·인간관계",
+      "topWords": [
+        {
+          "word": "못하고",
+          "count": 4
+        },
+        {
+          "word": "때문에",
+          "count": 4
+        },
+        {
+          "word": "아직도",
+          "count": 3
+        },
+        {
+          "word": "무수히",
+          "count": 3
+        },
+        {
+          "word": "반역하고",
+          "count": 3
+        },
+        {
+          "word": "대하여",
+          "count": 3
+        },
+        {
+          "word": "옹졸하게",
+          "count": 3
+        },
+        {
+          "word": "조금쯤",
+          "count": 3
+        },
+        {
+          "word": "얼마큼",
+          "count": 3
+        },
+        {
+          "word": "작으냐",
+          "count": 3
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 0,
+        "신체·감각": 0,
+        "감정·정서": 0,
+        "존재·철학": 0,
+        "가족·인간관계": 2,
+        "일상·사물": 2
+      }
+    },
+    {
+      "label": "1966–1967",
+      "poemCount": 4,
+      "dominantTheme": "자연·공간",
+      "topWords": [
+        {
+          "word": "너는",
+          "count": 5
+        },
+        {
+          "word": "꽃잎이여",
+          "count": 4
+        },
+        {
+          "word": "바람이",
+          "count": 4
+        },
+        {
+          "word": "있구나",
+          "count": 3
+        },
+        {
+          "word": "부는",
+          "count": 3
+        },
+        {
+          "word": "얼마나",
+          "count": 2
+        },
+        {
+          "word": "떨어지는",
+          "count": 2
+        },
+        {
+          "word": "순간에도",
+          "count": 2
+        },
+        {
+          "word": "무엇인지",
+          "count": 2
+        },
+        {
+          "word": "떨어지고",
+          "count": 2
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 1,
+        "신체·감각": 0,
+        "감정·정서": 1,
+        "존재·철학": 1,
+        "가족·인간관계": 0,
+        "일상·사물": 0
+      }
+    },
+    {
+      "label": "1968–1969",
+      "poemCount": 2,
+      "dominantTheme": "일상·사물",
+      "topWords": [
+        {
+          "word": "눕는다",
+          "count": 6
+        },
+        {
+          "word": "바람보다",
+          "count": 5
+        },
+        {
+          "word": "울린다",
+          "count": 3
+        },
+        {
+          "word": "풀이",
+          "count": 3
+        },
+        {
+          "word": "날이",
+          "count": 3
+        },
+        {
+          "word": "먼저",
+          "count": 3
+        },
+        {
+          "word": "걸린다",
+          "count": 2
+        },
+        {
+          "word": "테이블",
+          "count": 2
+        },
+        {
+          "word": "놓은",
+          "count": 2
+        },
+        {
+          "word": "바람보다도",
+          "count": 2
+        }
+      ],
+      "themeScores": {
+        "자연·공간": 0,
+        "신체·감각": 0,
+        "감정·정서": 0,
+        "존재·철학": 0,
+        "가족·인간관계": 0,
+        "일상·사물": 5
+      }
+    }
+  ],
+  "yearlyPhrases": [
+    {
+      "year": 1945,
+      "phrase": "먹기 쉬운 것은 나의 반란성 일까",
+      "poemTitle": "공자의 생활난",
+      "poemCount": 3,
+      "alternates": [
+        {
+          "phrase": "그것은 작전 같은 것이기에 어려웁다",
+          "poemTitle": "공자의 생활난"
+        },
+        {
+          "phrase": "그리고 나는 죽을 것이다",
+          "poemTitle": "공자의 생활난"
+        }
+      ]
+    },
+    {
+      "year": 1947,
+      "phrase": "뱃전에 머리 대고 울던 것은 여인을 위해서가 아니다",
+      "poemTitle": "아메리카 타임지",
+      "poemCount": 3,
+      "alternates": [
+        {
+          "phrase": "지금 바람 속에 휘날리고 있다",
+          "poemTitle": "가까이 할 수 없는 서적"
+        },
+        {
+          "phrase": "용이하게 찾아갈 수 없는 나라에서 온 것이다",
+          "poemTitle": "가까이 할 수 없는 서적"
+        }
+      ]
+    },
+    {
+      "year": 1948,
+      "phrase": "토막방 안에서 나는 우주를 잡을 듯이 날뛰고 있지요",
+      "poemTitle": "웃음",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "진정 나는 기계주의적 판단을 잊고 시들어갑니다.",
+          "poemTitle": "웃음"
+        },
+        {
+          "phrase": "아마 잘 있으라고 손을 휘두르고 가지요",
+          "poemTitle": "웃음"
+        }
+      ]
+    },
+    {
+      "year": 1949,
+      "phrase": "우리집 뜰앞 토끼는 지금 하얀 털을 비비며 달빛에 서서 있다",
+      "poemTitle": "토끼",
+      "poemCount": 3,
+      "alternates": [
+        {
+          "phrase": "뛰는 훈련을 받는 그러한 운명에 있었다",
+          "poemTitle": "토끼"
+        },
+        {
+          "phrase": "나는 발가벗은 아내의 목을 끌어안았다",
+          "poemTitle": "아침의 유혹"
+        }
+      ]
+    },
+    {
+      "year": 1953,
+      "phrase": "오래 보지 못한 달나라의 장난 같다",
+      "poemTitle": "달나라의 장난",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "또 한번 팽이를 돌려주었으면 하고 원하는 것이다",
+          "poemTitle": "달나라의 장난"
+        },
+        {
+          "phrase": "그러면 팽이가 까맣게 변하여 서서 있는 것이다",
+          "poemTitle": "달나라의 장난"
+        }
+      ]
+    },
+    {
+      "year": 1954,
+      "phrase": "어디까지나 뒤퉁그러져 나왔구나",
+      "poemTitle": "PLASTER",
+      "poemCount": 3,
+      "alternates": [
+        {
+          "phrase": "잊어지지 않는 것이 있어",
+          "poemTitle": "구슬픈 육체"
+        },
+        {
+          "phrase": "처럼 무감각하게 될 생활이여",
+          "poemTitle": "구슬픈 육체"
+        }
+      ]
+    },
+    {
+      "year": 1955,
+      "phrase": "겨울의 어느 차디찬 등잔 밑에서 죽어 없어지리라",
+      "poemTitle": "나비의 무덤",
+      "poemCount": 2,
+      "alternates": [
+        {
+          "phrase": "나는 이다지도 주야를 무릅쓰고 애를 쓰고 있단다",
+          "poemTitle": "나비의 무덤"
+        },
+        {
+          "phrase": "나 대신 값없는 낙엽이라도 울어줄 것이다",
+          "poemTitle": "나비의 무덤"
+        }
+      ]
+    },
+    {
+      "year": 1956,
+      "phrase": "마당 위에 떨어진 눈은 살아 있다.",
+      "poemTitle": "눈",
+      "poemCount": 3,
+      "alternates": [
+        {
+          "phrase": "나의 눈만이 혼자서 볼 수 있는 주름살이 있다 굴곡이 있다",
+          "poemTitle": "여름 뜰"
+        },
+        {
+          "phrase": "눈은 새벽이 지나도록 살아 있다.",
+          "poemTitle": "눈"
+        }
+      ]
+    },
+    {
+      "year": 1957,
+      "phrase": "폭포는 곧은 절벽을 무서운 기색도 없이 떨어진다.",
+      "poemTitle": "폭포",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "고매한 정신처럼 쉴사이없이 떨어진다.",
+          "poemTitle": "폭포"
+        },
+        {
+          "phrase": "폭포는 곧은 소리를 내며 떨어진다.",
+          "poemTitle": "폭포"
+        }
+      ]
+    },
+    {
+      "year": 1958,
+      "phrase": "하늘을 원망하지 않겠다",
+      "poemTitle": "비",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "나를 씻어 내리는 비다",
+          "poemTitle": "비"
+        },
+        {
+          "phrase": "비를 원망하지 않겠다",
+          "poemTitle": "비"
+        }
+      ]
+    },
+    {
+      "year": 1959,
+      "phrase": "그가 오랜 세월을 암야 속에서 살고 있었던 것만은 확실하다고 나는 생각한다",
+      "poemTitle": "백의",
+      "poemCount": 7,
+      "alternates": [
+        {
+          "phrase": "19세기 시인들은 그를 보고 도피의 왕자 혹은 단순히 여유라고 불렀다",
+          "poemTitle": "백의"
+        },
+        {
+          "phrase": "버드나무 발아래의 나팔꽃도 그렇다",
+          "poemTitle": "말복"
+        }
+      ]
+    },
+    {
+      "year": 1960,
+      "phrase": "발톱 끝부터로의 하극상이란다",
+      "poemTitle": "하극상",
+      "poemCount": 11,
+      "alternates": [
+        {
+          "phrase": "그것이 우리들의 싸움을 이다지도 어려운 것으로 만든다",
+          "poemTitle": "하..... 그림자가 없다"
+        },
+        {
+          "phrase": "그처럼 나도 머리가 다 비어도 인제는 산단다",
+          "poemTitle": "하극상"
+        }
+      ]
+    },
+    {
+      "year": 1962,
+      "phrase": "세상과 맞서 싸울 수 있도록",
+      "poemTitle": "만용",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "나에게 용기를 다오",
+          "poemTitle": "만용"
+        },
+        {
+          "phrase": "나에게 힘을 다오",
+          "poemTitle": "만용"
+        }
+      ]
+    },
+    {
+      "year": 1964,
+      "phrase": "나는 나의 반역이 이 상제의 포장처럼 무의미한 것임을 알았다",
+      "poemTitle": "거대한 뿌리",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "술을 마시면서 싸우는 것을 보았다",
+          "poemTitle": "거대한 뿌리"
+        },
+        {
+          "phrase": "조용하고 쓸쓸한 날이었다",
+          "poemTitle": "거대한 뿌리"
+        }
+      ]
+    },
+    {
+      "year": 1965,
+      "phrase": "거즈 접고 있는 일과 조금도 다름없다",
+      "poemTitle": "어느 날 고궁을 나오면서",
+      "poemCount": 1,
+      "alternates": [
+        {
+          "phrase": "옹졸한 나의 전통은 유구하고 이제 내 앞에 정서로 가로놓여 있다",
+          "poemTitle": "어느 날 고궁을 나오면서"
+        },
+        {
+          "phrase": "남자가 뭐 이런 일을 하고 있느냐고 놀린 일이 있었다",
+          "poemTitle": "어느 날 고궁을 나오면서"
+        }
+      ]
+    },
+    {
+      "year": 1967,
+      "phrase": "사랑에 미쳐 날뛸 날이 올 것이다!",
+      "poemTitle": "사랑의 변주곡",
+      "poemCount": 4,
+      "alternates": [
+        {
+          "phrase": "내 마음에 지는 꽃잎이여",
+          "poemTitle": "꽃잎 2"
+        },
+        {
+          "phrase": "남아 있을 것이다",
+          "poemTitle": "꽃잎 1"
+        }
+      ]
+    },
+    {
+      "year": 1968,
+      "phrase": "바람보다도 더 빨리 눕는다.",
+      "poemTitle": "풀",
+      "poemCount": 2,
+      "alternates": [
+        {
+          "phrase": "바람보다 먼저 일어난다.",
+          "poemTitle": "풀"
+        },
+        {
+          "phrase": "바람보다 먼저 웃는다.",
+          "poemTitle": "풀"
+        }
+      ]
+    }
+  ]
+}

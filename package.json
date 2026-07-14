@@ -4,6 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "analyze": "node scripts/analyze.mjs",
+    "build:html": "node scripts/build-html.mjs",
+    "build:analyzer": "node scripts/build-analyzer.mjs",
+    "build": "node scripts/analyze.mjs && node scripts/build-html.mjs && node scripts/build-analyzer.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
